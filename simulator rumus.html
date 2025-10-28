@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Formula Simulator</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4DA6FF 0%, #F2F4F5 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: #4DA6FF;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #107C41, #4DA6FF);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 124, 65, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 124, 65, 0.4);
+        }
+
+        .simulation-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .simulation-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .simulation-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #4DA6FF;
+            margin: 0 0 10px 0;
+        }
+
+        .back-btn {
+            background: #F2F4F5;
+            color: #666;
+            border: 2px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #4DA6FF;
+            color: white;
+            border-color: #4DA6FF;
+        }
+
+        .simulation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .data-section {
+            background: #F2F4F5;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .data-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #107C41;
+            margin: 0 0 20px 0;
+            font-size: 1.3rem;
+        }
+
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .excel-table th {
+            background: #107C41;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .excel-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .excel-table input {
+            width: 100%;
+            border: none;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .excel-table input:focus {
+            outline: 2px solid #4DA6FF;
+            background: #f8f9ff;
+        }
+
+        .formula-section {
+            background: white;
+            padding: 25px;
+            border: 2px solid #F2F4F5;
+            border-radius: 15px;
+        }
+
+        .formula-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #4DA6FF;
+            margin: 0 0 20px 0;
+            font-size: 1.3rem;
+        }
+
+        .formula-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .formula-btn {
+            background: linear-gradient(45deg, #4DA6FF, #107C41);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .formula-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(77, 166, 255, 0.3);
+        }
+
+        .formula-btn.active {
+            background: #107C41;
+            box-shadow: 0 5px 15px rgba(16, 124, 65, 0.4);
+        }
+
+        .formula-explanation {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4DA6FF;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .formula-explanation p {
+            margin: 0;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .result-section {
+            background: linear-gradient(45deg, #107C41, #4DA6FF);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .result-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-section h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .simulation-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .formula-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+<!-- Top Nav (match index layout) -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+          <span class="text-white font-bold text-lg">📚</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold text-gray-800">SMK Negeri 1 Tanjungpandan</h1>
+          <p class="text-sm text-gray-600">Pembelajaran Informatika — Simulator Rumus</p>
+        </div>
+      </div>
+      <div class="flex items-center">
+        <a href="index.html#materi-4" class="inline-flex items-center bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+          ⬅️ Kembali ke Materi 4
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container"><!-- Halaman Utama -->
+   <div id="homepage">
+    <div class="header fade-in">
+     <h1 id="site-title">Excel Formula Simulator</h1>
+     <p id="site-description">Pelajari dan praktikkan rumus-rumus Microsoft Excel dengan mudah melalui simulasi interaktif. Pahami fungsi SUM, AVERAGE, MAX, MIN, dan IF dengan data real-time dan penjelasan yang jelas.</p><button class="start-btn" id="start-btn" onclick="startSimulation()">Mulai Simulasi</button>
+    </div>
+   </div><!-- Halaman Simulasi -->
+   <div id="simulation" class="simulation-container"><button class="back-btn" id="back-btn" onclick="backToHome()">Kembali ke Beranda</button>
+    <div class="simulation-header">
+     <h2 id="simulation-title">Excel Formula Simulator</h2>
+    </div>
+    <div class="simulation-content">
+     <div class="data-section">
+      <h3>📊 Data Input</h3>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th>A</th>
+         <th>B</th>
+         <th>C</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><input type="number" value="10" onchange="calculateResult()"></td>
+         <td><input type="number" value="20" onchange="calculateResult()"></td>
+         <td><input type="number" value="30" onchange="calculateResult()"></td>
+        </tr>
+        <tr>
+         <td><input type="number" value="15" onchange="calculateResult()"></td>
+         <td><input type="number" value="25" onchange="calculateResult()"></td>
+         <td><input type="number" value="35" onchange="calculateResult()"></td>
+        </tr>
+        <tr>
+         <td><input type="number" value="8" onchange="calculateResult()"></td>
+         <td><input type="number" value="18" onchange="calculateResult()"></td>
+         <td><input type="number" value="28" onchange="calculateResult()"></td>
+        </tr>
+        <tr>
+         <td><input type="number" value="12" onchange="calculateResult()"></td>
+         <td><input type="number" value="22" onchange="calculateResult()"></td>
+         <td><input type="number" value="32" onchange="calculateResult()"></td>
+        </tr>
+        <tr>
+         <td><input type="number" value="5" onchange="calculateResult()"></td>
+         <td><input type="number" value="15" onchange="calculateResult()"></td>
+         <td><input type="number" value="25" onchange="calculateResult()"></td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="formula-section">
+      <h3>🧮 Pilih Rumus Excel</h3>
+      <div class="formula-buttons"><button class="formula-btn active" onclick="selectFormula('SUM')">SUM</button> <button class="formula-btn" onclick="selectFormula('AVERAGE')">AVERAGE</button> <button class="formula-btn" onclick="selectFormula('MAX')">MAX</button> <button class="formula-btn" onclick="selectFormula('MIN')">MIN</button> <button class="formula-btn" onclick="selectFormula('IF')">IF</button>
+      </div>
+      <div class="formula-explanation" id="formula-explanation">
+       <p><strong>SUM:</strong> Menjumlahkan semua nilai dalam rentang sel yang dipilih. Contoh: =SUM(A1:C5) akan menjumlahkan semua nilai dari sel A1 hingga C5.</p>
+      </div>
+      <div class="result-section show" id="result-section">
+       <div>
+        <h4>Hasil Perhitungan:</h4>
+        <div class="result-value" id="result-value">
+         375
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        let currentFormula = 'SUM';
+        
+        const defaultConfig = {
+            site_title: "Excel Formula Simulator",
+            site_description: "Pelajari dan praktikkan rumus-rumus Microsoft Excel dengan mudah melalui simulasi interaktif. Pahami fungsi SUM, AVERAGE, MAX, MIN, dan IF dengan data real-time dan penjelasan yang jelas.",
+            start_button_text: "Mulai Simulasi",
+            simulation_title: "Excel Formula Simulator",
+            back_button_text: "Kembali ke Beranda"
+        };
+
+        const formulaExplanations = {
+            'SUM': 'Menjumlahkan semua nilai dalam rentang sel yang dipilih. Contoh: =SUM(A1:C5) akan menjumlahkan semua nilai dari sel A1 hingga C5.',
+            'AVERAGE': 'Menghitung rata-rata dari semua nilai dalam rentang sel. Contoh: =AVERAGE(A1:C5) akan menghitung nilai rata-rata dari sel A1 hingga C5.',
+            'MAX': 'Mencari nilai terbesar dalam rentang sel yang dipilih. Contoh: =MAX(A1:C5) akan menampilkan nilai tertinggi dari sel A1 hingga C5.',
+            'MIN': 'Mencari nilai terkecil dalam rentang sel yang dipilih. Contoh: =MIN(A1:C5) akan menampilkan nilai terendah dari sel A1 hingga C5.',
+            'IF': 'Melakukan pengecekan kondisi logika. Contoh: =IF(AVERAGE(A1:C5)>20,"Tinggi","Rendah") - jika rata-rata > 20, tampilkan "Tinggi", jika tidak "Rendah".'
+        };
+
+        function startSimulation() {
+            document.getElementById('homepage').style.display = 'none';
+            document.getElementById('simulation').style.display = 'block';
+            document.getElementById('simulation').classList.add('fade-in');
+            calculateResult();
+        }
+
+        function backToHome() {
+            document.getElementById('simulation').style.display = 'none';
+            document.getElementById('homepage').style.display = 'block';
+        }
+
+        function selectFormula(formula) {
+            currentFormula = formula;
+            
+            // Update active button
+            document.querySelectorAll('.formula-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update explanation
+            document.getElementById('formula-explanation').innerHTML = 
+                `<p><strong>${formula}:</strong> ${formulaExplanations[formula]}</p>`;
+            
+            // Calculate and show result with animation
+            calculateResult();
+        }
+
+        function getAllValues() {
+            const inputs = document.querySelectorAll('.excel-table input');
+            return Array.from(inputs).map(input => parseFloat(input.value) || 0);
+        }
+
+        function calculateResult() {
+            const values = getAllValues();
+            let result = 0;
+            
+            switch(currentFormula) {
+                case 'SUM':
+                    result = values.reduce((sum, val) => sum + val, 0);
+                    break;
+                case 'AVERAGE':
+                    result = values.reduce((sum, val) => sum + val, 0) / values.length;
+                    result = Math.round(result * 100) / 100;
+                    break;
+                case 'MAX':
+                    result = Math.max(...values);
+                    break;
+                case 'MIN':
+                    result = Math.min(...values);
+                    break;
+                case 'IF':
+                    const average = values.reduce((sum, val) => sum + val, 0) / values.length;
+                    result = average > 20 ? 'Tinggi' : 'Rendah';
+                    break;
+            }
+            
+            // Animate result
+            const resultSection = document.getElementById('result-section');
+            const resultValue = document.getElementById('result-value');
+            
+            resultSection.classList.remove('show');
+            setTimeout(() => {
+                resultValue.textContent = result;
+                resultSection.classList.add('show');
+                resultValue.classList.add('pulse');
+                setTimeout(() => resultValue.classList.remove('pulse'), 600);
+            }, 200);
+        }
+
+        async function onConfigChange(config) {
+            document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('site-description').textContent = config.site_description || defaultConfig.site_description;
+            document.getElementById('start-btn').textContent = config.start_button_text || defaultConfig.start_button_text;
+            document.getElementById('simulation-title').textContent = config.simulation_title || defaultConfig.simulation_title;
+            document.getElementById('back-btn').textContent = config.back_button_text || defaultConfig.back_button_text;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["site_description", config.site_description || defaultConfig.site_description],
+                ["start_button_text", config.start_button_text || defaultConfig.start_button_text],
+                ["simulation_title", config.simulation_title || defaultConfig.simulation_title],
+                ["back_button_text", config.back_button_text || defaultConfig.back_button_text]
+            ]);
+        }
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Initialize with default calculation
+        calculateResult();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9950aaf2465c0517',t:'MTc2MTU1MjExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><!-- Floating back button -->
+<a href="index.html#materi-4" class="fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-full shadow-lg font-semibold hover:opacity-90" style="z-index:60;">
+  ⬅️ Materi 4
+</a>
+</body>
+</html>

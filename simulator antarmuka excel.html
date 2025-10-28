@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator Excel Interface</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Montserrat:wght@700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F2F4F5 0%, #E8EAED 100%);
+            height: 100%;
+            overflow-x: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #4DA6FF, #107C41);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(77, 166, 255, 0.3);
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .excel-simulator {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .excel-title-bar {
+            background: #107C41;
+            color: white;
+            padding: 8px 15px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .excel-icon {
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #107C41;
+            font-weight: bold;
+        }
+
+        .ribbon-container {
+            background: #F2F4F5;
+            border-bottom: 2px solid #E1E5E9;
+        }
+
+        .ribbon-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #D1D5DB;
+        }
+
+        .ribbon-tab {
+            padding: 8px 20px;
+            background: #F2F4F5;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #374151;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .ribbon-tab.active {
+            background: white;
+            border-bottom-color: #107C41;
+            color: #107C41;
+            font-weight: 500;
+        }
+
+        .ribbon-content {
+            background: white;
+            padding: 10px 15px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .ribbon-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+
+        .ribbon-group:hover {
+            background: #F2F4F5;
+        }
+
+        .ribbon-icon {
+            width: 32px;
+            height: 32px;
+            background: #4DA6FF;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .ribbon-label {
+            font-size: 11px;
+            text-align: center;
+            color: #374151;
+        }
+
+        .formula-bar-container {
+            background: white;
+            border-bottom: 1px solid #D1D5DB;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .name-box {
+            background: white;
+            border: 1px solid #D1D5DB;
+            padding: 4px 8px;
+            font-size: 13px;
+            width: 80px;
+            text-align: center;
+            border-radius: 3px;
+        }
+
+        .formula-bar {
+            flex: 1;
+            background: white;
+            border: 1px solid #D1D5DB;
+            padding: 4px 8px;
+            font-size: 13px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .worksheet-area {
+            background: white;
+            position: relative;
+        }
+
+        .column-headers {
+            display: flex;
+            background: #F2F4F5;
+            border-bottom: 1px solid #D1D5DB;
+            padding-left: 40px;
+        }
+
+        .column-header {
+            width: 80px;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            border-right: 1px solid #D1D5DB;
+        }
+
+        .worksheet-rows {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .worksheet-row {
+            display: flex;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .row-header {
+            width: 40px;
+            background: #F2F4F5;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            border-right: 1px solid #D1D5DB;
+        }
+
+        .cell {
+            width: 80px;
+            padding: 8px;
+            border-right: 1px solid #E5E7EB;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .cell:hover {
+            background: #F0F9FF;
+        }
+
+        .cell.selected {
+            background: #DBEAFE;
+            border: 2px solid #4DA6FF;
+        }
+
+        .sheet-tabs-container {
+            background: #F2F4F5;
+            border-top: 1px solid #D1D5DB;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sheet-tab {
+            background: white;
+            border: 1px solid #D1D5DB;
+            border-bottom: none;
+            padding: 6px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .sheet-tab.active {
+            background: white;
+            border-bottom: 2px solid #107C41;
+            color: #107C41;
+            font-weight: 500;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-overlay.show .modal {
+            transform: scale(1);
+        }
+
+        .modal h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #107C41;
+            margin: 0 0 15px 0;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-example {
+            background: #F0F9FF;
+            border-left: 4px solid #4DA6FF;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .modal-example strong {
+            color: #107C41;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4DA6FF, #107C41);
+            color: white;
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 166, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: #F2F4F5;
+            color: #374151;
+            border: 1px solid #D1D5DB;
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+
+        .progress-indicator {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: #E5E7EB;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4DA6FF, #107C41);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #374151;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .ribbon-content {
+                gap: 10px;
+            }
+
+            .column-header, .cell {
+                width: 60px;
+                padding: 6px;
+                font-size: 11px;
+            }
+
+            .modal {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+
+        .clickable-area {
+            position: relative;
+        }
+
+        .clickable-area::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(77, 166, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .clickable-area:hover::after {
+            opacity: 1;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+<!-- Top Nav (match index layout) -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+          <span class="text-white font-bold text-lg">📚</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold text-gray-800">SMK Negeri 1 Tanjungpandan</h1>
+          <p class="text-sm text-gray-600">Pembelajaran Informatika — Simulator Antarmuka Excel</p>
+        </div>
+      </div>
+      <div class="flex items-center">
+        <a href="index.html#materi-2" class="inline-flex items-center bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+          ⬅️ Kembali ke Materi 2
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+   <div class="header">
+    <h1 id="app-title">Jelajahi Antarmuka Excel</h1>
+    <p id="welcome-message">Klik pada berbagai elemen untuk mempelajari fungsi dan cara penggunaannya</p>
+   </div>
+   <div class="progress-indicator">
+    <div class="progress-bar">
+     <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+    </div>
+    <div class="progress-text" id="progress-text">
+     Mulai eksplorasi - Klik elemen mana saja!
+    </div>
+   </div>
+   <div class="excel-simulator"><!-- Title Bar -->
+    <div class="excel-title-bar">
+     <div class="excel-icon">
+      X
+     </div><span>Microsoft Excel - Book1</span>
+    </div><!-- Ribbon -->
+    <div class="ribbon-container clickable-area" id="ribbon-area">
+     <div class="ribbon-tabs"><button class="ribbon-tab active">Beranda</button> <button class="ribbon-tab">Sisipkan</button> <button class="ribbon-tab">Tata Letak Halaman</button> <button class="ribbon-tab">Rumus</button> <button class="ribbon-tab">Data</button>
+     </div>
+     <div class="ribbon-content">
+      <div class="ribbon-group">
+       <div class="ribbon-icon">
+        📋
+       </div>
+       <div class="ribbon-label">
+        Tempel
+       </div>
+      </div>
+      <div class="ribbon-group">
+       <div class="ribbon-icon">
+        ✂️
+       </div>
+       <div class="ribbon-label">
+        Potong
+       </div>
+      </div>
+      <div class="ribbon-group">
+       <div class="ribbon-icon">
+        📄
+       </div>
+       <div class="ribbon-label">
+        Salin
+       </div>
+      </div>
+      <div class="ribbon-group">
+       <div class="ribbon-icon">
+        🎨
+       </div>
+       <div class="ribbon-label">
+        Format
+       </div>
+      </div>
+      <div class="ribbon-group">
+       <div class="ribbon-icon">
+        Σ
+       </div>
+       <div class="ribbon-label">
+        Jumlah
+       </div>
+      </div>
+     </div>
+    </div><!-- Formula Bar -->
+    <div class="formula-bar-container clickable-area" id="formula-bar-area">
+     <div class="name-box">
+      A1
+     </div>
+     <div class="formula-bar">
+      Klik untuk memasukkan rumus...
+     </div>
+    </div><!-- Worksheet -->
+    <div class="worksheet-area">
+     <div class="column-headers">
+      <div class="column-header">
+       A
+      </div>
+      <div class="column-header">
+       B
+      </div>
+      <div class="column-header">
+       C
+      </div>
+      <div class="column-header">
+       D
+      </div>
+      <div class="column-header">
+       E
+      </div>
+      <div class="column-header">
+       F
+      </div>
+     </div>
+     <div class="worksheet-rows">
+      <div class="worksheet-row">
+       <div class="row-header">
+        1
+       </div>
+       <div class="cell selected">
+        Nama
+       </div>
+       <div class="cell">
+        Usia
+       </div>
+       <div class="cell">
+        Kota
+       </div>
+       <div class="cell">
+        Gaji
+       </div>
+       <div class="cell">
+        Bonus
+       </div>
+       <div class="cell">
+        Total
+       </div>
+      </div>
+      <div class="worksheet-row">
+       <div class="row-header">
+        2
+       </div>
+       <div class="cell">
+        Ahmad
+       </div>
+       <div class="cell">
+        25
+       </div>
+       <div class="cell">
+        Jakarta
+       </div>
+       <div class="cell">
+        5000000
+       </div>
+       <div class="cell">
+        500000
+       </div>
+       <div class="cell">
+        5500000
+       </div>
+      </div>
+      <div class="worksheet-row">
+       <div class="row-header">
+        3
+       </div>
+       <div class="cell">
+        Sari
+       </div>
+       <div class="cell">
+        30
+       </div>
+       <div class="cell">
+        Bandung
+       </div>
+       <div class="cell">
+        6000000
+       </div>
+       <div class="cell">
+        600000
+       </div>
+       <div class="cell">
+        6600000
+       </div>
+      </div>
+      <div class="worksheet-row">
+       <div class="row-header">
+        4
+       </div>
+       <div class="cell">
+        Budi
+       </div>
+       <div class="cell">
+        28
+       </div>
+       <div class="cell">
+        Surabaya
+       </div>
+       <div class="cell">
+        5500000
+       </div>
+       <div class="cell">
+        550000
+       </div>
+       <div class="cell">
+        6050000
+       </div>
+      </div>
+      <div class="worksheet-row">
+       <div class="row-header">
+        5
+       </div>
+       <div class="cell"></div>
+       <div class="cell"></div>
+       <div class="cell"></div>
+       <div class="cell"></div>
+       <div class="cell"></div>
+       <div class="cell"></div>
+      </div>
+     </div>
+    </div><!-- Sheet Tabs -->
+    <div class="sheet-tabs-container clickable-area" id="sheet-tabs-area">
+     <div class="sheet-tab active">
+      Sheet1
+     </div>
+     <div class="sheet-tab">
+      Sheet2
+     </div>
+     <div class="sheet-tab">
+      Sheet3
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+   <div class="modal">
+    <h3 id="modal-title">Judul Modal</h3>
+    <div id="modal-content">
+     <p>Konten modal akan muncul di sini.</p>
+    </div>
+    <div class="modal-buttons"><button class="btn btn-secondary" onclick="closeModal()">Tutup</button> <button class="btn btn-primary" id="continue-btn" onclick="nextStep()">Lanjutkan</button>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            app_title: "Jelajahi Antarmuka Excel",
+            welcome_message: "Klik pada berbagai elemen untuk mempelajari fungsi dan cara penggunaannya",
+            continue_button_text: "Lanjutkan"
+        };
+
+        let currentStep = 0;
+        const totalSteps = 3;
+
+        const steps = [
+            {
+                id: 'ribbon-area',
+                title: 'Ribbon - Pusat Perintah Excel',
+                content: `
+                    <p>Ribbon adalah area utama yang berisi semua perintah dan fungsi Excel. Ribbon terbagi menjadi beberapa tab seperti Beranda, Sisipkan, Rumus, dan lainnya.</p>
+                    <div class="modal-example">
+                        <strong>Contoh Penggunaan:</strong><br>
+                        • Tab <strong>Beranda</strong>: Format teks, copy-paste, alignment<br>
+                        • Tab <strong>Sisipkan</strong>: Menambah chart, tabel, gambar<br>
+                        • Tab <strong>Rumus</strong>: Fungsi matematika dan logika<br>
+                        • Tab <strong>Data</strong>: Sort, filter, dan analisis data
+                    </div>
+                    <p>Setiap tab memiliki grup perintah yang diorganisir berdasarkan fungsinya untuk memudahkan akses.</p>
+                `
+            },
+            {
+                id: 'formula-bar-area',
+                title: 'Formula Bar - Tempat Menulis Rumus',
+                content: `
+                    <p>Formula Bar adalah tempat di mana Anda dapat melihat dan mengedit isi sel yang sedang aktif, terutama rumus-rumus Excel.</p>
+                    <div class="modal-example">
+                        <strong>Contoh Penggunaan:</strong><br>
+                        • Menulis rumus: <code>=SUM(A1:A10)</code><br>
+                        • Mengedit teks panjang dalam sel<br>
+                        • Melihat rumus kompleks dengan jelas<br>
+                        • Navigasi dengan Name Box (kotak di sebelah kiri)
+                    </div>
+                    <p>Name Box menunjukkan alamat sel aktif (seperti A1, B5) dan bisa digunakan untuk navigasi cepat ke sel tertentu.</p>
+                `
+            },
+            {
+                id: 'sheet-tabs-area',
+                title: 'Sheet Tabs - Mengelola Lembar Kerja',
+                content: `
+                    <p>Sheet Tabs memungkinkan Anda bekerja dengan multiple lembar kerja dalam satu file Excel. Setiap tab mewakili worksheet yang berbeda.</p>
+                    <div class="modal-example">
+                        <strong>Contoh Penggunaan:</strong><br>
+                        • <strong>Sheet1</strong>: Data penjualan bulanan<br>
+                        • <strong>Sheet2</strong>: Analisis dan grafik<br>
+                        • <strong>Sheet3</strong>: Ringkasan tahunan<br>
+                        • Klik kanan untuk rename, delete, atau duplicate sheet
+                    </div>
+                    <p>Anda dapat menambah sheet baru, mengganti nama, atau mengatur urutan sheet sesuai kebutuhan proyek Anda.</p>
+                `
+            }
+        ];
+
+        function showModal(stepIndex) {
+            const step = steps[stepIndex];
+            const modal = document.getElementById('modal-overlay');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+            const continueBtn = document.getElementById('continue-btn');
+            
+            title.textContent = step.title;
+            content.innerHTML = step.content;
+            continueBtn.textContent = window.elementSdk?.config?.continue_button_text || defaultConfig.continue_button_text;
+            
+            modal.classList.add('show');
+            updateProgress(stepIndex + 1);
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('show');
+        }
+
+        function nextStep() {
+            closeModal();
+            currentStep++;
+            
+            if (currentStep < totalSteps) {
+                // Auto-highlight next area
+                setTimeout(() => {
+                    const nextElement = document.getElementById(steps[currentStep].id);
+                    nextElement.style.animation = 'pulse 2s infinite';
+                    setTimeout(() => {
+                        nextElement.style.animation = '';
+                    }, 4000);
+                }, 500);
+            } else {
+                // All steps completed
+                updateProgress(totalSteps);
+                document.getElementById('progress-text').textContent = 'Selamat! Anda telah menyelesaikan eksplorasi Excel interface!';
+                currentStep = 0; // Reset for next round
+            }
+        }
+
+        function updateProgress(step) {
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            const percentage = (step / totalSteps) * 100;
+            
+            progressFill.style.width = percentage + '%';
+            
+            if (step === 0) {
+                progressText.textContent = 'Mulai eksplorasi - Klik elemen mana saja!';
+            } else if (step === totalSteps) {
+                progressText.textContent = 'Selamat! Eksplorasi selesai!';
+            } else {
+                progressText.textContent = `Langkah ${step} dari ${totalSteps} - Terus jelajahi!`;
+            }
+        }
+
+        // Event listeners for clickable areas
+        document.getElementById('ribbon-area').addEventListener('click', () => showModal(0));
+        document.getElementById('formula-bar-area').addEventListener('click', () => showModal(1));
+        document.getElementById('sheet-tabs-area').addEventListener('click', () => showModal(2));
+
+        // Cell interaction
+        document.querySelectorAll('.cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                document.querySelectorAll('.cell').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const nameBox = document.querySelector('.name-box');
+                const row = this.closest('.worksheet-row');
+                const rowIndex = Array.from(row.parentNode.children).indexOf(row) + 1;
+                const cellIndex = Array.from(row.children).indexOf(this);
+                const columnLetter = String.fromCharCode(64 + cellIndex); // A, B, C, etc.
+                
+                nameBox.textContent = columnLetter + rowIndex;
+            });
+        });
+
+        // Element SDK integration
+        async function onConfigChange(config) {
+            const appTitle = document.getElementById('app-title');
+            const welcomeMessage = document.getElementById('welcome-message');
+            
+            if (appTitle) {
+                appTitle.textContent = config.app_title || defaultConfig.app_title;
+            }
+            if (welcomeMessage) {
+                welcomeMessage.textContent = config.welcome_message || defaultConfig.welcome_message;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["app_title", config.app_title || defaultConfig.app_title],
+                ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                ["continue_button_text", config.continue_button_text || defaultConfig.continue_button_text]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Add CSS animation for pulse effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(77, 166, 255, 0.7); }
+                70% { box-shadow: 0 0 0 10px rgba(77, 166, 255, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(77, 166, 255, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9950b45cb3350517',t:'MTc2MTU1MjQ5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<!-- Floating back to Materi 2 (mobile) -->
+<a href="index.html#materi-2" class="fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-full shadow-lg font-semibold hover:opacity-90" style="z-index:60;">⬅️ Materi 2</a>
+</body>
+</html>

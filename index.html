@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pembelajaran Informatika - ELemen TIK (Teknologi informasi dan Komunikasi) Microsoft Excel | SMK Negeri 1 Tanjungpandan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .fade-in-delay {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .excel-grid {
+            background-image: 
+                linear-gradient(rgba(16, 124, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 124, 65, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #4DA6FF 0%, #ffffff 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(77, 166, 255, 0.2);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            color: #107C41;
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            color: #107C41;
+            border-bottom: 2px solid #107C41;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+    </style>
+<style>
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    border: none;
+    margin: 0 auto;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+<span class="text-white font-bold text-lg">📚</span>
+</div>
+<div>
+<h1 class="text-lg font-semibold text-gray-800">SMK Negeri 1 Tanjungpandan</h1>
+<p class="text-sm text-gray-600">Pembelajaran Informatika</p>
+</div>
+</div>
+<div class="hidden md:flex space-x-8">
+<span class="nav-item active" onclick="showSection('beranda')">🏠 Beranda</span>
+<span class="nav-item" onclick="showSection('tujuan')">🎯 Tujuan</span>
+<a class="nav-item" onclick="showSection('materi')">📘 Materi</a>
+<span class="nav-item" onclick="showSection('project')">🧩 Project</span>
+<span class="nav-item" onclick="showSection('refleksi')">💭 Refleksi</span>
+<span class="nav-item" onclick="showSection('penilaian')">🧮 Penilaian</span>
+<span class="nav-item" onclick="showSection('penutup')">🎓 Penutup</span>
+</div>
+<div class="md:hidden">
+<button class="text-gray-600 hover:text-gray-800" onclick="toggleMobileMenu()">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div class="hidden md:hidden bg-white border-t" id="mobileMenu">
+<div class="px-2 pt-2 pb-3 space-y-1">
+<span class="nav-item block px-3 py-2" onclick="showSection('beranda'); toggleMobileMenu()">🏠 Beranda</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('tujuan'); toggleMobileMenu()">🎯 Tujuan</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('materi'); toggleMobileMenu()">📘 Materi</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('project'); toggleMobileMenu()">🧩 Project</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('refleksi'); toggleMobileMenu()">💭 Refleksi</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('penilaian'); toggleMobileMenu()">🧮 Penilaian</span>
+<span class="nav-item block px-3 py-2" onclick="showSection('penutup'); toggleMobileMenu()">🎓 Penutup</span>
+</div>
+</div>
+</nav>
+<!-- Beranda Section -->
+<section class="section active" id="beranda">
+<div class="gradient-bg min-h-screen flex items-center">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="fade-in">
+<h1 class="heading-font text-4xl md:text-6xl text-gray-800 mb-6">
+                            ELemen TIK (Teknologi informasi dan Komunikasi)
+                            <span class="text-green-600">Microsoft Excel</span>
+</h1>
+<p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                            Murid dapat memahami konsep dan implementasi informatika dengan lebih baik dan bermakna
+                        </p>
+<p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                            Belajar berpikir, berkarya, dan berteknologi untuk menjadi warga digital yang cerdas dan berakhlak baik.
+                        </p>
+<div class="bg-white/90 backdrop-blur-sm rounded-xl p-6 mb-8 shadow-lg">
+<p class="text-gray-700 leading-relaxed">
+                                Website ini merupakan media pembelajaran interaktif untuk siswa SMK Negeri 1 Tanjungpandan dalam memahami dan menerapkan Microsoft Excel dalam kehidupan nyata.
+                            </p>
+</div>
+<button class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg" onclick="showSection('tujuan')">
+                            Mulai Belajar 🚀
+                        </button>
+</div>
+<div class="fade-in-delay">
+<div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 shadow-xl">
+<svg class="w-full h-auto" viewbox="0 0 400 300">
+<!-- Computer Screen -->
+<rect fill="#2D3748" height="180" rx="10" stroke="#4A5568" stroke-width="2" width="300" x="50" y="50"></rect>
+<rect fill="#F7FAFC" height="140" rx="5" width="280" x="60" y="60"></rect>
+<!-- Excel Interface -->
+<rect fill="#107C41" height="20" width="260" x="70" y="70"></rect>
+<text fill="white" font-size="12" font-weight="bold" text-anchor="middle" x="200" y="85">Microsoft Excel</text>
+<!-- Spreadsheet Grid -->
+<g stroke="#E2E8F0" stroke-width="1">
+<line x1="70" x2="330" y1="100" y2="100"></line>
+<line x1="70" x2="330" y1="120" y2="120"></line>
+<line x1="70" x2="330" y1="140" y2="140"></line>
+<line x1="70" x2="330" y1="160" y2="160"></line>
+<line x1="70" x2="330" y1="180" y2="180"></line>
+<line x1="100" x2="100" y1="90" y2="190"></line>
+<line x1="150" x2="150" y1="90" y2="190"></line>
+<line x1="200" x2="200" y1="90" y2="190"></line>
+<line x1="250" x2="250" y1="90" y2="190"></line>
+<line x1="300" x2="300" y1="90" y2="190"></line>
+</g>
+<!-- Data in cells -->
+<text fill="#2D3748" font-size="10" x="85" y="115">Nama</text>
+<text fill="#2D3748" font-size="10" x="125" y="115">Nilai</text>
+<text fill="#2D3748" font-size="10" x="175" y="115">Grade</text>
+<text fill="#4A5568" font-size="9" x="85" y="135">Andi</text>
+<text fill="#4A5568" font-size="9" x="125" y="135">85</text>
+<text fill="#4A5568" font-size="9" x="175" y="135">A</text>
+<text fill="#4A5568" font-size="9" x="85" y="155">Budi</text>
+<text fill="#4A5568" font-size="9" x="125" y="155">78</text>
+<text fill="#4A5568" font-size="9" x="175" y="155">B</text>
+<!-- Chart -->
+<rect fill="#E6FFFA" height="70" rx="3" stroke="#107C41" stroke-width="1" width="60" x="260" y="110"></rect>
+<rect fill="#107C41" height="30" width="8" x="270" y="140"></rect>
+<rect fill="#4DA6FF" height="40" width="8" x="285" y="130"></rect>
+<rect fill="#48BB78" height="20" width="8" x="300" y="150"></rect>
+<!-- Students -->
+<circle cx="120" cy="260" fill="#FED7D7" r="15"></circle>
+<circle cx="120" cy="250" fill="#F7931E" r="8"></circle>
+<circle cx="180" cy="260" fill="#E6FFFA" r="15"></circle>
+<circle cx="180" cy="250" fill="#F7931E" r="8"></circle>
+<circle cx="280" cy="260" fill="#EDF2F7" r="15"></circle>
+<circle cx="280" cy="250" fill="#F7931E" r="8"></circle>
+<!-- Laptop base -->
+<rect fill="#4A5568" height="15" rx="7" width="320" x="40" y="230"></rect>
+<rect fill="#718096" height="8" rx="4" width="40" x="180" y="245"></rect>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Mini -->
+<footer class="bg-gray-800 text-white py-6">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<div class="flex items-center justify-center mb-2">
+<div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+<span class="text-white font-bold">🏫</span>
+</div>
+<span class="text-lg font-semibold">SMK Negeri 1 Tanjungpandan</span>
+</div>
+<p class="text-gray-400">© 2025 SMK Negeri 1 Tanjungpandan. Semua hak dilindungi.</p>
+</div>
+</footer>
+</section>
+<!-- Tujuan Pembelajaran Section -->
+<section class="section" id="tujuan">
+<div class="excel-grid min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-6">
+<span class="text-3xl">🎯</span>
+</div>
+<h2 class="heading-font text-4xl md:text-5xl text-gray-800 mb-6">Membuat laporan keuangan KAS kelas (Micorsoft excel)</h2>
+<p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        keterampilan dasar Microsoft Excel untuk mendukung aktivitas akademik dan profesional.
+                    </p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in">
+<div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">💡</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Memahami Konsep Excel</h3>
+<p class="text-gray-600">Mengenal fungsi dan kegunaan Microsoft Excel dalam pengolahan data dan informasi.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in-delay">
+<div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">🖥️</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Mengenal Antarmuka</h3>
+<p class="text-gray-600">Memahami bagian-bagian penting dalam interface Excel untuk navigasi yang efektif.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in">
+<div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">📋</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Memformat Data</h3>
+<p class="text-gray-600">Mempelajari cara memformat tabel dan data agar tampil rapi dan profesional.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in-delay">
+<div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">🧮</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Rumus Dasar</h3>
+<p class="text-gray-600">Menguasai penggunaan rumus SUM, AVERAGE, MAX, MIN untuk perhitungan otomatis.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in">
+<div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">📊</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Membuat Grafik</h3>
+<p class="text-gray-600">Belajar membuat berbagai jenis grafik untuk visualisasi data yang menarik.</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg card-hover fade-in-delay">
+<div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+<span class="text-2xl">🗣️</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Presentasi Hasil</h3>
+<p class="text-gray-600">Mampu menjelaskan hasil analisis data secara mandiri maupun dalam kelompok.</p>
+</div>
+</div>
+<div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-8 text-center fade-in">
+<div class="text-6xl mb-4">💭</div>
+<blockquote class="text-2xl md:text-3xl text-gray-700 font-medium italic mb-4">
+                        "Setiap rumus kecil di Excel adalah langkah besar menuju pemikiran logis."
+                    </blockquote>
+<p class="text-gray-600">- Pembelajaran Informatika SMK</p>
+</div>
+</div>
+<!-- CTA: Excel Survival Challenge (Pretest) -->
+<div class="mt-10 text-center fade-in">
+  <a href="pretest.html" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>🧪</span>
+    <span>Excel Survival Challenge — Pretest</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Kerjakan pretest ini terlebih dahulu sebelum memulai materi.</p>
+</div></div>
+</section>
+<!-- Materi Pembelajaran Section -->
+<section class="section" id="materi">
+<div class="bg-white min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="space-y-12">
+<!-- Materi 1 -->
+<div class="materi-content fade-in" id="materi-1">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">💡 MATERI 1 – Pengenalan Microsoft Excel</h2>
+<p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Microsoft Excel adalah perangkat lunak pengolah angka (spreadsheet) yang digunakan untuk mengelola, menghitung, dan menganalisis data menjadi informasi dalam bentuk tabel
+        <p>Excel berperan penting dalam kehidupan sehari-hari, seperti mengatur keuangan, membuat laporan, hingga analisis data bisnis.</p>
+      </p>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+<!-- CTA: Simulasi Pengenalan Microsoft Excel -->
+<div class="text-center my-6 fade-in">
+  <a href="pengenalan%20excel.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>📘</span>
+    <span>Simulasi Pengenalan Microsoft Excel</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Jelajahi pengenalan Excel secara interaktif.</p>
+</div>
+</div>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<h3 class="text-xl font-semibold mb-3">⚡ Fungsi Excel:</h3>
+<ul class="list-disc pl-6 text-gray-700">
+<li>Mengelola data</li>
+<li>Menghitung nilai otomatis</li>
+<li>Membuat grafik</li>
+<li>Analisis laporan keuangan</li>
+</ul>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=6WgvzCU3TI8&list=PLh4cGGFoAFualkAyD-kb42hkyGYzaj1BB" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Pengenalan Microsoft Excel untuk Pemula</p>
+</div>
+
+<div class="flex justify-end">
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(2)">➡️ Lanjut ke Antarmuka Excel</button>
+</div>
+</div>
+</div>
+<!-- Materi 2 -->
+<div class="materi-content hidden fade-in" id="materi-2">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">💻 MATERI 2 – Mengenal Antarmuka Microsoft Excel</h2>
+<div class="space-y-3 mb-8">
+<p><strong>Ribbon:</strong> Berisi perintah utama seperti Home, Insert, Page Layout, dsb.</p>
+<p><strong>Formula Bar:</strong> Digunakan untuk menulis rumus dan fungsi.</p>
+<p><strong>Worksheet:</strong> Tempat data dimasukkan dalam kolom dan baris.</p>
+</div>
+
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+    <!-- CTA: Simulasi Antarmuka Excel -->
+            <div class="text-center my-6 fade-in">
+                <a href="simulator%20antarmuka%20excel.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+            <span>🖥️</span>
+            <span>Simulasi Antarmuka Excel</span>
+                 </a>
+  <p class="text-sm text-gray-500 mt-2">Buka simulator interaktif untuk menjelajah Ribbon, Formula Bar, dan Sheet Tabs.</p>
+</div>  
+</div>
+
+<div class="bg-yellow-50 rounded-lg p-6 mb-8">
+<p class="text-gray-800 font-semibold mb-2">💡 Tips &amp; Trik:</p>
+<p class="text-gray-700">Gunakan <code>Ctrl + S</code> untuk menyimpan, dan <code>Ctrl + N</code> untuk membuat file baru.</p>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=6WgvzCU3TI8" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Mengenal Antarmuka Microsoft Excel</p>
+</div>
+
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(1)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(3)">➡️ Lanjut ke Memformat Data</button>
+</div>
+</div>
+</div>
+<!-- Materi 3 -->
+<div class="materi-content hidden fade-in" id="materi-3">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">🧾 MATERI 3 – Memformat Data agar Tabel Lebih Menarik</h2>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<ul class="list-decimal pl-6 text-gray-700">
+<li>Mengubah jenis huruf dan warna.</li>
+<li>Mengatur perataan teks.</li>
+<li>Menambahkan border.</li>
+<li>Menggunakan Format Painter.</li>
+</ul>
+</div>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+<!-- CTA: Simulator Formating Data -->
+<div class="text-center my-6 fade-in">
+  <a href="simulator%20formating%20data.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>🧾</span>
+    <span>Simulator Formating Data</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Coba eksperimen format (font, warna, border, alignment) langsung.</p>
+</div>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=1LsJFDTxZN8" target="_blank">🎥 Tonton Video di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Formating Data Tabel</p>
+</div>
+
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(2)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(4)">➡️ Lanjut ke Rumus Dasar</button>
+</div>
+</div>
+</div>
+<!-- Materi 4 -->
+<div class="materi-content hidden fade-in" id="materi-4">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">🧮 MATERI 4 – Belajar Rumus Dasar Excel</h2>
+<p class="text-gray-700 mb-4">
+        Excel memiliki banyak rumus otomatis. Berikut beberapa fungsi dasar yang sering digunakan dalam perhitungan keuangan kelas.
+      </p>
+<table class="w-full text-sm border border-gray-300 mb-8">
+<thead class="bg-blue-600 text-white">
+<tr><th class="p-2">Fungsi</th><th class="p-2">Kegunaan</th><th class="p-2">Contoh</th></tr>
+</thead>
+<tbody class="text-gray-700">
+<tr><td class="p-2 border">SUM</td><td class="p-2 border">Menjumlahkan</td><td class="p-2 border">=SUM(C2:C10)</td></tr>
+<tr><td class="p-2 border">AVERAGE</td><td class="p-2 border">Rata-rata</td><td class="p-2 border">=AVERAGE(D2:D10)</td></tr>
+<tr><td class="p-2 border">IF</td><td class="p-2 border">Logika</td><td class="p-2 border">=IF(C2&gt;10000,"Baik","Kurang")</td></tr>
+</tbody>
+</table>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+
+<!-- CTA: Simulasi Penggunaan Rumus Excel -->
+<div class="text-center my-6 fade-in">
+  <a href="simulator%20rumus.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>🧮</span>
+    <span>Simulasi Penggunaan Rumus Excel</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Buka simulator interaktif untuk mencoba SUM, AVERAGE, MAX, MIN, dan IF.</p>
+</div>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=mDqrOwm1EYo&t=5s" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Rumus Dasar Excel</p>
+</div>
+
+
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(3)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(5)">➡️ Lanjut ke Membuat Grafik</button>
+</div>
+</div>
+</div>
+<!-- Materi 5 -->
+<div class="materi-content hidden fade-in" id="materi-5">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">📊 MATERI 5 – Membuat Grafik Data di Excel</h2>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<ol class="list-decimal pl-6 text-gray-700">
+<li>Pilih data → Insert → Chart.</li>
+<li>Pilih jenis grafik (Bar, Pie, Line).</li>
+<li>Tambahkan judul grafik dan label.</li>
+</ol>
+</div>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+    <!-- CTA: Simulasi Jenis Grafik (Bar, Pie, Line) -->
+    <div class="text-center my-6 fade-in">
+  <a href="simulator%20grafik.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>📊</span>
+    <span>Simulasi Jenis Grafik (Bar, Pie, Line)</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Buka simulator interaktif untuk mencoba Bar, Pie, dan Line.</p>
+    </div>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=1-BhbQm2dCA" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Membuat Grafik Microsoft Excel</p>
+</div>
+
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(4)">⬅️ Kembali</button>
+<button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showSection('project')">➡️ Lanjut ke Project Kas Kelas</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showMateri(n) {
+    document.querySelectorAll('.materi-content').forEach(m => m.classList.add('hidden'));
+    const selected = document.getElementById(`materi-${n}`);
+    if (selected) {
+      selected.classList.remove('hidden');
+      selected.classList.add('fade-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => showMateri(1));
+</script>
+</div>
+</div>
+</section>
+<!-- Materi Section (Merged from materi.html) -->
+<section class="section" id="materi">
+<div class="bg-white min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="space-y-12">
+<!-- Materi 1 -->
+<div class="materi-content fade-in" id="materi-1">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">💡 MATERI 1 – Pengenalan Microsoft Excel</h2>
+<p class="text-lg text-gray-700 leading-relaxed mb-6">
+        Microsoft Excel adalah perangkat lunak pengolah angka (spreadsheet) yang digunakan untuk mengelola, menghitung, dan menganalisis data dalam bentuk tabel. Excel berperan penting dalam kehidupan sehari-hari, seperti mengatur keuangan, membuat laporan, hingga analisis data bisnis.
+      </p>
+<div class="bg-gray-100 rounded-lg p-6 mb-8 text-center">
+<span class="text-6xl mb-4 block">📊</span>
+<p class="text-gray-600">Tampilan Worksheet Excel Kosong</p>
+</div>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<h3 class="text-xl font-semibold mb-3">⚡ Fungsi Excel:</h3>
+<ul class="list-disc pl-6 text-gray-700">
+<li>Mengelola data</li>
+<li>Menghitung nilai otomatis</li>
+<li>Membuat grafik</li>
+<li>Analisis laporan keuangan</li>
+</ul>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/embed/6WgvzCU3TI8" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Pengenalan Microsoft Excel untuk Pemula</p>
+</div>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<p class="text-gray-800 font-semibold mb-2">💬 Latihan:</p>
+<p class="text-gray-700">Tuliskan 5 manfaat Microsoft Excel dalam kehidupan sehari-hari dan diskusikan di kelas.</p>
+</div>
+<div class="flex justify-end">
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(2)">➡️ Lanjut ke Antarmuka Excel</button>
+</div>
+</div>
+</div>
+<!-- Materi 2 -->
+<div class="materi-content hidden fade-in" id="materi-2">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">💻 MATERI 2 – Mengenal Antarmuka Microsoft Excel</h2>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+
+<p class="text-sm text-gray-600 mt-2">Label: Ribbon, Cell, Formula Bar, Sheet Tabs</p>
+</div>
+<div class="space-y-3 mb-8">
+<p><strong>Ribbon:</strong> Berisi perintah utama seperti Home, Insert, Page Layout, dsb.</p>
+<p><strong>Formula Bar:</strong> Digunakan untuk menulis rumus dan fungsi.</p>
+<p><strong>Worksheet:</strong> Tempat data dimasukkan dalam kolom dan baris.</p>
+</div>
+<div class="bg-yellow-50 rounded-lg p-6 mb-8">
+<p class="text-gray-800 font-semibold mb-2">💡 Tips &amp; Trik:</p>
+<p class="text-gray-700">Gunakan <code>Ctrl + S</code> untuk menyimpan, dan <code>Ctrl + N</code> untuk membuat file baru.</p>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=6WgvzCU3TI8" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Mengenal Antarmuka Microsoft Excel</p>
+</div>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<p class="text-gray-800 font-semibold mb-2">📝 Mini Kuis:</p>
+<p class="text-gray-700">Sebutkan tiga bagian penting dari antarmuka Excel!</p>
+</div>
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(1)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(3)">➡️ Lanjut ke Memformat Data</button>
+</div>
+</div>
+</div>
+<!-- Materi 3 -->
+<div class="materi-content hidden fade-in" id="materi-3">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">🧾 MATERI 3 – Memformat Data agar Tabel Lebih Menarik</h2>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<ul class="list-decimal pl-6 text-gray-700">
+<li>Mengubah jenis huruf dan warna.</li>
+<li>Mengatur perataan teks.</li>
+<li>Menambahkan border.</li>
+<li>Menggunakan Format Painter.</li>
+</ul>
+</div>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+
+<p class="text-sm text-gray-600 mt-2">Contoh tabel kas kelas dengan warna berbeda</p>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=1LsJFDTxZN8" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Memformat Data MIcosoft Excel</p>
+</div>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<p class="text-gray-800 font-semibold mb-2">💬 Latihan:</p>
+<p class="text-gray-700">Buat tabel keuangan sederhana dan format agar tampil profesional.</p>
+</div>
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(2)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(4)">➡️ Lanjut ke Rumus Dasar</button>
+</div>
+</div>
+</div>
+<!-- Materi 4 -->
+<div class="materi-content hidden fade-in" id="materi-4">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">🧮 MATERI 4 – Belajar Rumus Dasar Excel</h2>
+<p class="text-gray-700 mb-4">
+        Excel memiliki banyak rumus otomatis. Berikut beberapa fungsi dasar yang sering digunakan dalam perhitungan keuangan kelas.
+      </p>
+<table class="w-full text-sm border border-gray-300 mb-8">
+<thead class="bg-blue-600 text-white">
+<tr><th class="p-2">Fungsi</th><th class="p-2">Kegunaan</th><th class="p-2">Contoh</th></tr>
+</thead>
+<tbody class="text-gray-700">
+<tr><td class="p-2 border">SUM</td><td class="p-2 border">Menjumlahkan</td><td class="p-2 border">=SUM(C2:C10)</td></tr>
+<tr><td class="p-2 border">AVERAGE</td><td class="p-2 border">Rata-rata</td><td class="p-2 border">=AVERAGE(D2:D10)</td></tr>
+<tr><td class="p-2 border">IF</td><td class="p-2 border">Logika</td><td class="p-2 border">=IF(C2&gt;10000,"Baik","Kurang")</td></tr>
+</tbody>
+</table>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+
+<p class="text-sm text-gray-600 mt-2">Hasil perhitungan kas kelas menggunakan rumus dasar Excel</p>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=mDqrOwm1EYo&t=5s" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Rumus Dasar Microsoft Excel</p>
+</div>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<p class="text-gray-800 font-semibold mb-2">💬 Latihan:</p>
+<p class="text-gray-700">Gunakan rumus untuk menghitung total pemasukan dan rata-rata saldo.</p>
+</div>
+<!-- CTA: Simulasi Penggunaan Rumus Excel -->
+<div class="text-center my-6 fade-in">
+  <a href="simulator%20rumus.html" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105">
+    <span>🧮</span>
+    <span>Simulasi Penggunaan Rumus Excel</span>
+  </a>
+  <p class="text-sm text-gray-500 mt-2">Buka simulator interaktif untuk mencoba SUM, AVERAGE, MAX, MIN, dan IF.</p>
+</div>
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(3)">⬅️ Kembali</button>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(5)">➡️ Lanjut ke Membuat Grafik</button>
+</div>
+</div>
+</div>
+<!-- Materi 5 -->
+<div class="materi-content hidden fade-in" id="materi-5">
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+<h2 class="text-3xl font-bold text-gray-800 mb-4">📊 MATERI 5 – Membuat Grafik Data di Excel</h2>
+<div class="bg-blue-50 rounded-lg p-6 mb-6">
+<ol class="list-decimal pl-6 text-gray-700">
+<li>Pilih data → Insert → Chart.</li>
+<li>Pilih jenis grafik (Bar, Pie, Line).</li>
+<li>Tambahkan judul grafik dan label.</li>
+</ol>
+</div>
+<div class="bg-gray-100 p-6 rounded-lg mb-8 text-center">
+
+<p class="text-sm text-gray-600 mt-2">Grafik batang kas kelas dengan warna hijau-biru</p>
+</div>
+<div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+
+<a class="text-blue-600 hover:underline font-semibold" href="https://www.youtube.com/watch?v=1-BhbQm2dCA" target="_blank">🎥 Tonton Video Pembelajaran di YouTube</a>
+<p class="text-center text-gray-600 mt-2 text-sm">Membuat Grafik Data di Excel</p>
+
+</div>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<p class="text-gray-800 font-semibold mb-2">💬 Latihan:</p>
+<p class="text-gray-700">Buat grafik dari data kas kelas yang kamu buat di latihan sebelumnya.</p>
+</div>
+<div class="flex justify-between">
+<button class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showMateri(4)">⬅️ Kembali</button>
+<button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold" onclick="showSection('project')">➡️ Lanjut ke Project Kas Kelas</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showMateri(n) {
+    document.querySelectorAll('.materi-content').forEach(m => m.classList.add('hidden'));
+    const selected = document.getElementById(`materi-${n}`);
+    if (selected) {
+      selected.classList.remove('hidden');
+      selected.classList.add('fade-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => showMateri(1));
+</script>
+</div>
+</div>
+</section>
+<!-- Project Kelompok Section -->
+<section class="section" id="project">
+<div class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-6">
+<span class="text-3xl">🧩</span>
+</div>
+<h2 class="heading-font text-4xl md:text-5xl text-gray-800 mb-6">Project Kelompok</h2>
+<h3 class="text-2xl md:text-3xl text-green-600 font-semibold mb-6">Laporan Keuangan Kas Kelas</h3>
+<p class="text-xl text-gray-600 italic mb-4">(Kolaborasi Computational Thinking + Excel)</p>
+<div class="max-w-4xl mx-auto bg-white rounded-xl p-8 shadow-lg">
+<p class="text-lg text-gray-700 leading-relaxed">
+                            Siswa bekerja dalam kelompok membuat laporan keuangan kas kelas menggunakan Microsoft Excel. Setiap kelompok berbagi tugas sesuai konsep <strong>Computational Thinking</strong> untuk menghasilkan laporan yang akurat dan informatif.
+                        </p>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-8 mb-12">
+<div class="bg-white rounded-xl p-8 shadow-lg card-hover fade-in">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+<span class="text-2xl">🧱</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800">Dekomposisi</h3>
+</div>
+<p class="text-gray-600 mb-4">Membagi tugas besar menjadi bagian-bagian kecil yang dapat dikerjakan setiap anggota kelompok.</p>
+<div class="bg-red-50 rounded-lg p-4">
+<ul class="space-y-2 text-sm text-gray-700">
+<li>• Pengumpulan data pemasukan</li>
+<li>• Pencatatan pengeluaran</li>
+<li>• Pembuatan rumus perhitungan</li>
+<li>• Desain tampilan laporan</li>
+</ul>
+</div>
+</div>
+<div class="bg-white rounded-xl p-8 shadow-lg card-hover fade-in-delay">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+<span class="text-2xl">🔍</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800">Pengenalan Pola</h3>
+</div>
+<p class="text-gray-600 mb-4">Mencari referensi dan template laporan keuangan dari berbagai sumber untuk dijadikan panduan.</p>
+<div class="bg-blue-50 rounded-lg p-4">
+<ul class="space-y-2 text-sm text-gray-700">
+<li>• Riset format laporan standar</li>
+<li>• Analisis template Excel</li>
+<li>• Identifikasi best practices</li>
+<li>• Adaptasi untuk kebutuhan kelas</li>
+</ul>
+</div>
+</div>
+<div class="bg-white rounded-xl p-8 shadow-lg card-hover fade-in">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+<span class="text-2xl">🧠</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800">Abstraksi</h3>
+</div>
+<p class="text-gray-600 mb-4">Menyimpulkan data hasil analisis dan mengidentifikasi informasi penting untuk laporan.</p>
+<div class="bg-green-50 rounded-lg p-4">
+<ul class="space-y-2 text-sm text-gray-700">
+<li>• Ringkasan kondisi keuangan</li>
+<li>• Tren pemasukan dan pengeluaran</li>
+<li>• Rekomendasi pengelolaan kas</li>
+<li>• Visualisasi data penting</li>
+</ul>
+</div>
+</div>
+<div class="bg-white rounded-xl p-8 shadow-lg card-hover fade-in-delay">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+<span class="text-2xl">⚙️</span>
+</div>
+<h3 class="text-xl font-semibold text-gray-800">Algoritma</h3>
+</div>
+<p class="text-gray-600 mb-4">Membuat langkah-langkah sistematis pengerjaan project menggunakan Excel.</p>
+<div class="bg-purple-50 rounded-lg p-4">
+<ul class="space-y-2 text-sm text-gray-700">
+<li>• Setup struktur worksheet</li>
+<li>• Input data secara terorganisir</li>
+<li>• Implementasi rumus perhitungan</li>
+<li>• Pembuatan grafik dan laporan</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-8 shadow-xl text-center fade-in">
+<div class="mb-6">
+<svg class="w-full max-w-md mx-auto h-auto" viewbox="0 0 300 200">
+<!-- Teamwork illustration -->
+<rect fill="#F7FAFC" height="100" rx="10" stroke="#E2E8F0" stroke-width="2" width="200" x="50" y="80"></rect>
+<!-- Laptop screen -->
+<rect fill="#2D3748" height="80" rx="5" width="180" x="60" y="90"></rect>
+<rect fill="#F7FAFC" height="60" rx="3" width="160" x="70" y="100"></rect>
+<!-- Excel spreadsheet -->
+<g stroke="#E2E8F0" stroke-width="1">
+<line x1="80" x2="220" y1="110" y2="110"></line>
+<line x1="80" x2="220" y1="125" y2="125"></line>
+<line x1="80" x2="220" y1="140" y2="140"></line>
+<line x1="110" x2="110" y1="105" y2="150"></line>
+<line x1="150" x2="150" y1="105" y2="150"></line>
+<line x1="190" x2="190" y1="105" y2="150"></line>
+</g>
+<!-- Students around laptop -->
+<circle cx="30" cy="120" fill="#FED7D7" r="12"></circle>
+<circle cx="30" cy="110" fill="#F7931E" r="6"></circle>
+<circle cx="270" cy="120" fill="#E6FFFA" r="12"></circle>
+<circle cx="270" cy="110" fill="#F7931E" r="6"></circle>
+<circle cx="150" cy="50" fill="#EDF2F7" r="12"></circle>
+<circle cx="150" cy="40" fill="#F7931E" r="6"></circle>
+<!-- Collaboration arrows -->
+<path d="M 45 120 Q 100 60 155 60" fill="none" marker-end="url(#arrowhead)" stroke="#4DA6FF" stroke-width="2"></path>
+<path d="M 255 120 Q 200 60 155 60" fill="none" marker-end="url(#arrowhead)" stroke="#4DA6FF" stroke-width="2"></path>
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
+<polygon fill="#4DA6FF" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+</svg>
+</div>
+<div class="text-center mt-12 fade-in"><h3 class="text-2xl font-semibold text-gray-800 mb-4">📄 Lembar Kerja Peserta Didik (LKPD)</h3><p class="text-gray-600 mb-6">Gunakan LKPD berikut untuk melihat atau mengunduh panduan pengerjaan project.</p><a class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg inline-flex items-center" href="https://docs.google.com/document/d/1WfeFvw5Yy4ThjvKvXebzk_SfXBpWCWQU/edit?usp=sharing&amp;ouid=101825465180308475893&amp;rtpof=true&amp;sd=true" target="_blank">📘 Buka / Unduh LKPD</a></div>
+<h3 class="text-2xl font-semibold text-gray-800 mb-4">Siap Mengumpulkan Hasil Project?</h3>
+<p class="text-gray-600 mb-6">Upload file Excel laporan keuangan kas kelas yang telah dibuat kelompok Anda</p>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg inline-flex items-center" onclick="uploadProject()">
+<span class="mr-2">☁️</span>
+                        Unggah Hasil Project
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Refleksi Pembelajaran Section -->
+<section class="section" id="refleksi">
+<div class="bg-white min-h-screen py-20">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-6">
+<span class="text-3xl">💭</span>
+</div>
+<h2 class="heading-font text-4xl md:text-5xl text-gray-800 mb-6">Refleksi Pembelajaran</h2>
+<p class="text-xl text-gray-600">
+                        Luangkan waktu untuk merefleksikan pengalaman belajar Anda hari ini
+                    </p>
+</div>
+<div class="space-y-8">
+<div class="bg-gradient-to-r from-green-50 to-green-100 rounded-xl p-8 card-hover fade-in">
+<div class="flex items-start mb-4">
+<div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4 mt-1">
+<span class="text-xl">🌟</span>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Apa hal baru yang kamu pelajari hari ini?</h3>
+<textarea class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none" id="reflection1" placeholder="Tuliskan hal-hal baru yang kamu pelajari tentang Microsoft Excel..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl p-8 card-hover fade-in-delay">
+<div class="flex items-start mb-4">
+<div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-4 mt-1">
+<span class="text-xl">🤔</span>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Apa kesulitan yang kamu alami?</h3>
+<textarea class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent resize-none" id="reflection2" placeholder="Ceritakan tantangan atau kesulitan yang kamu hadapi selama pembelajaran..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-8 card-hover fade-in">
+<div class="flex items-start mb-4">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-4 mt-1">
+<span class="text-xl">💡</span>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-semibold text-gray-800 mb-3">Bagaimana Excel membantu menyajikan informasi dengan jelas?</h3>
+<textarea class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" id="reflection3" placeholder="Jelaskan bagaimana Excel dapat membantu dalam menyajikan data dan informasi..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="text-center fade-in-delay">
+<button class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg" onclick="saveReflection()">
+                            Simpan Refleksi 📝
+                        </button>
+</div>
+</div>
+<div class="mt-16 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 text-center fade-in">
+<div class="text-6xl mb-4">🎨</div>
+<h3 class="text-2xl font-semibold text-gray-800 mb-4">Tips Refleksi yang Efektif</h3>
+<div class="grid md:grid-cols-3 gap-6 mt-8">
+<div class="bg-white rounded-lg p-4">
+<div class="text-2xl mb-2">🎯</div>
+<h4 class="font-semibold text-gray-800 mb-2">Jujur</h4>
+<p class="text-sm text-gray-600">Tuliskan pengalaman sebenarnya tanpa dibuat-buat</p>
+</div>
+<div class="bg-white rounded-lg p-4">
+<div class="text-2xl mb-2">📝</div>
+<h4 class="font-semibold text-gray-800 mb-2">Spesifik</h4>
+<p class="text-sm text-gray-600">Berikan contoh konkret dari pengalaman belajar</p>
+</div>
+<div class="bg-white rounded-lg p-4">
+<div class="text-2xl mb-2">🚀</div>
+<h4 class="font-semibold text-gray-800 mb-2">Konstruktif</h4>
+<p class="text-sm text-gray-600">Fokus pada pembelajaran dan perbaikan ke depan</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Penilaian Section -->
+<section class="section" id="penilaian">
+<div class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-6">
+<span class="text-3xl">🧮</span>
+</div>
+<h2 class="heading-font text-4xl md:text-5xl text-gray-800 mb-6">Rubrik Penilaian Project Excel</h2>
+<p class="text-xl text-gray-600">
+                        Panduan penilaian untuk project laporan keuangan kas kelas
+                    </p>
+</div>
+<div class="bg-white rounded-2xl shadow-xl overflow-hidden fade-in">
+<div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6">
+<h3 class="text-2xl font-semibold text-center">Kriteria Penilaian</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-800 border-b">Aspek Penilaian</th>
+<th class="px-6 py-4 text-left text-sm font-semibold text-gray-800 border-b">Kriteria</th>
+<th class="px-6 py-4 text-center text-sm font-semibold text-gray-800 border-b">Bobot</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="text-2xl mr-3">🧮</span>
+<div>
+<div class="font-semibold text-gray-800">Ketepatan Rumus</div>
+<div class="text-sm text-gray-600">Penggunaan formula Excel</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-700">
+                                        Rumus sesuai fungsi dan hasil perhitungan benar
+                                    </td>
+<td class="px-6 py-4 text-center">
+<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">25%</span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="text-2xl mr-3">🧾</span>
+<div>
+<div class="font-semibold text-gray-800">Kerapian Data</div>
+<div class="text-sm text-gray-600">Format dan tampilan</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-700">
+                                        Format tabel jelas, rapi, dan mudah dibaca
+                                    </td>
+<td class="px-6 py-4 text-center">
+<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">20%</span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="text-2xl mr-3">📊</span>
+<div>
+<div class="font-semibold text-gray-800">Grafik</div>
+<div class="text-sm text-gray-600">Visualisasi data</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-700">
+                                        Grafik sesuai data dan mudah dipahami
+                                    </td>
+<td class="px-6 py-4 text-center">
+<span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">20%</span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="text-2xl mr-3">🤝</span>
+<div>
+<div class="font-semibold text-gray-800">Kerja Sama</div>
+<div class="text-sm text-gray-600">Kolaborasi tim</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-700">
+                                        Semua anggota aktif berkontribusi dalam project
+                                    </td>
+<td class="px-6 py-4 text-center">
+<span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium">20%</span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="text-2xl mr-3">🗣️</span>
+<div>
+<div class="font-semibold text-gray-800">Penjelasan</div>
+<div class="text-sm text-gray-600">Presentasi hasil</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-gray-700">
+                                        Mampu menjelaskan hasil kerja dengan baik
+                                    </td>
+<td class="px-6 py-4 text-center">
+<span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">15%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-12 grid md:grid-cols-3 gap-8">
+<div class="bg-white rounded-xl p-6 shadow-lg text-center fade-in">
+<div class="text-4xl mb-4">🏆</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-2">Excellent (90-100)</h3>
+<p class="text-gray-600">Semua kriteria terpenuhi dengan sangat baik</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg text-center fade-in-delay">
+<div class="text-4xl mb-4">⭐</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-2">Good (80-89)</h3>
+<p class="text-gray-600">Sebagian besar kriteria terpenuhi dengan baik</p>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-lg text-center fade-in">
+<div class="text-4xl mb-4">👍</div>
+<h3 class="text-xl font-semibold text-gray-800 mb-2">Satisfactory (70-79)</h3>
+<p class="text-gray-600">Kriteria dasar terpenuhi, perlu perbaikan</p>
+</div>
+</div>
+<div class="text-center mt-12 fade-in-delay">
+<button class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg inline-flex items-center" onclick="downloadRubric()">
+<span class="mr-2">📄</span>
+                        Unduh Rubrik Penilaian (PDF)
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Penutup Section -->
+<section class="section" id="penutup">
+<div class="gradient-bg min-h-screen py-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-6">
+<span class="text-3xl">🎓</span>
+</div>
+<h2 class="heading-font text-4xl md:text-5xl text-gray-800 mb-8">Selamat! Anda Telah Menyelesaikan Pembelajaran</h2>
+</div>
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="fade-in">
+<div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-xl">
+<h3 class="text-2xl font-semibold text-gray-800 mb-6">Pesan Motivasi</h3>
+<p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                Microsoft Excel membantu kita mengolah dan menyajikan data secara efektif. Gunakan keterampilan yang telah dipelajari untuk mendukung aktivitas akademik dan persiapan dunia kerja.
+                            </p>
+<div class="bg-green-50 rounded-lg p-6 mb-6">
+<h4 class="font-semibold text-green-800 mb-3">Yang Telah Anda Kuasai:</h4>
+<ul class="space-y-2 text-green-700">
+<li class="flex items-center"><span class="mr-2">✅</span> Memahami interface Excel</li>
+<li class="flex items-center"><span class="mr-2">✅</span> Menggunakan rumus dasar</li>
+<li class="flex items-center"><span class="mr-2">✅</span> Memformat data dengan rapi</li>
+<li class="flex items-center"><span class="mr-2">✅</span> Membuat grafik informatif</li>
+<li class="flex items-center"><span class="mr-2">✅</span> Bekerja sama dalam tim</li>
+</ul>
+</div>
+<blockquote class="text-xl italic text-gray-600 border-l-4 border-blue-500 pl-4">
+                                "Teknologi adalah alat yang paling baik untuk pembelajaran, tetapi yang terpenting adalah bagaimana kita menggunakannya dengan bijak."
+                            </blockquote>
+</div>
+</div>
+<div class="fade-in-delay">
+<div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 shadow-xl">
+<svg class="w-full h-auto" viewbox="0 0 400 300">
+<!-- Laptop with Excel -->
+<rect fill="#2D3748" height="120" rx="10" width="200" x="100" y="120"></rect>
+<rect fill="#F7FAFC" height="90" rx="5" width="180" x="110" y="130"></rect>
+<!-- Excel interface -->
+<rect fill="#107C41" height="15" width="160" x="120" y="140"></rect>
+<text fill="white" font-size="10" font-weight="bold" text-anchor="middle" x="200" y="152">Excel Dashboard</text>
+<!-- Chart in Excel -->
+<rect fill="#E6FFFA" height="50" stroke="#107C41" stroke-width="1" width="70" x="130" y="160"></rect>
+<rect fill="#107C41" height="20" width="8" x="140" y="185"></rect>
+<rect fill="#4DA6FF" height="30" width="8" x="155" y="175"></rect>
+<rect fill="#48BB78" height="15" width="8" x="170" y="190"></rect>
+<!-- Data table -->
+<g stroke="#E2E8F0" stroke-width="0.5">
+<line x1="210" x2="270" y1="165" y2="165"></line>
+<line x1="210" x2="270" y1="175" y2="175"></line>
+<line x1="210" x2="270" y1="185" y2="185"></line>
+<line x1="210" x2="270" y1="195" y2="195"></line>
+<line x1="230" x2="230" y1="160" y2="200"></line>
+<line x1="250" x2="250" y1="160" y2="200"></line>
+</g>
+<!-- Success elements -->
+<circle cx="320" cy="80" fill="#48BB78" opacity="0.8" r="25"></circle>
+<text fill="white" font-size="20" text-anchor="middle" x="320" y="88">✓</text>
+<circle cx="80" cy="90" fill="#4DA6FF" opacity="0.8" r="20"></circle>
+<text fill="white" font-size="16" text-anchor="middle" x="80" y="98">🎯</text>
+<circle cx="350" cy="200" fill="#F6AD55" opacity="0.8" r="18"></circle>
+<text fill="white" font-size="14" text-anchor="middle" x="350" y="208">⭐</text>
+<!-- Graduation cap -->
+<rect fill="#2D3748" height="8" width="40" x="180" y="60"></rect>
+<rect fill="#4A5568" height="15" width="30" x="185" y="50"></rect>
+<circle cx="200" cy="57" fill="#F6AD55" r="3"></circle>
+<!-- Laptop base -->
+<rect fill="#4A5568" height="15" rx="7" width="220" x="90" y="240"></rect>
+<rect fill="#718096" height="8" rx="4" width="40" x="180" y="255"></rect>
+</svg>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+<div class="text-2xl mb-2">📈</div>
+<h4 class="font-semibold text-gray-800">Skill Meningkat</h4>
+<p class="text-sm text-gray-600">Kemampuan Excel bertambah</p>
+</div>
+<div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+<div class="text-2xl mb-2">🤝</div>
+<h4 class="font-semibold text-gray-800">Kerja Tim</h4>
+<p class="text-sm text-gray-600">Kolaborasi yang efektif</p>
+</div>
+<div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+<div class="text-2xl mb-2">💡</div>
+<h4 class="font-semibold text-gray-800">Berpikir Logis</h4>
+<p class="text-sm text-gray-600">Computational thinking</p>
+</div>
+<div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 text-center">
+<div class="text-2xl mb-2">🚀</div>
+<h4 class="font-semibold text-gray-800">Siap Kerja</h4>
+<p class="text-sm text-gray-600">Persiapan dunia industri</p>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-16 fade-in">
+<div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-2xl mx-auto">
+<h3 class="text-2xl font-semibold text-gray-800 mb-4">Langkah Selanjutnya</h3>
+<p class="text-gray-700 mb-6">
+                            Terus praktikkan keterampilan Excel yang telah dipelajari dalam project-project nyata. Eksplorasi fitur-fitur lanjutan dan aplikasikan dalam berbagai bidang studi.
+                        </p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300" onclick="showSection('beranda')">
+                                🏠 Kembali ke Beranda
+                            </button>
+<button class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300" onclick="showSection('materi')">
+                                📚 Review Materi
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Final Footer -->
+<footer class="bg-gray-800 text-white py-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<div class="flex items-center mb-4">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+<span class="text-white font-bold">🏫</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold">SMK Negeri 1 Tanjungpandan</h3>
+<p class="text-gray-400 text-sm">Pembelajaran Informatika</p>
+</div>
+</div>
+<p class="text-gray-400 text-sm">
+                            Mempersiapkan siswa menjadi warga digital yang cerdas dan berakhlak baik.
+                        </p>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-4">Materi Pembelajaran</h4>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li>• Microsoft Excel Dasar</li>
+<li>• Rumus dan Fungsi</li>
+<li>• Visualisasi Data</li>
+<li>• Project Kolaboratif</li>
+</ul>
+</div>
+<div>
+<h4 class="text-lg font-semibold mb-4">Computational Thinking</h4>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li>• Dekomposisi</li>
+<li>• Pengenalan Pola</li>
+<li>• Abstraksi</li>
+<li>• Algoritma</li>
+</ul>
+</div>
+</div>
+
+<div class="border-t border-gray-700 mt-8 pt-8 text-center">
+<p class="text-gray-400">© 2025 SMK Negeri 1 Tanjungpandan. Semua hak dilindungi undang-undang.</p>
+<p class="text-gray-500 text-sm mt-2">Dibuat dengan ❤️ untuk kemajuan pendidikan Indonesia</p>
+</div>
+</div>
+</footer>
+</section>
+<script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation active state
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding nav item
+            const activeNavItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeNavItem) {
+                activeNavItem.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Re-trigger animations for the new section
+            setTimeout(() => {
+                const fadeElements = document.querySelectorAll(`#${sectionId} .fade-in, #${sectionId} .fade-in-delay`);
+                fadeElements.forEach(el => {
+                    el.style.animation = 'none';
+                    el.offsetHeight; // Trigger reflow
+                    el.style.animation = null;
+                });
+            }, 100);
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Project upload functionality
+        function uploadProject() {
+            // Create file input
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.xlsx,.xls';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Show success message
+                    const message = document.createElement('div');
+                    message.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                    message.innerHTML = `
+                        <div class="flex items-center">
+                            <span class="mr-2">✅</span>
+                            <span>File "${file.name}" berhasil diunggah!</span>
+                        </div>
+                    `;
+                    document.body.appendChild(message);
+                    
+                    // Remove message after 3 seconds
+                    setTimeout(() => {
+                        message.remove();
+                    }, 3000);
+                }
+            };
+            input.click();
+        }
+
+        // Reflection save functionality
+        function saveReflection() {
+            const reflection1 = document.getElementById('reflection1').value;
+            const reflection2 = document.getElementById('reflection2').value;
+            const reflection3 = document.getElementById('reflection3').value;
+            
+            if (reflection1.trim() || reflection2.trim() || reflection3.trim()) {
+                // Show success message
+                const message = document.createElement('div');
+                message.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                message.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="mr-2">💾</span>
+                        <span>Refleksi pembelajaran berhasil disimpan!</span>
+                    </div>
+                `;
+                document.body.appendChild(message);
+                
+                // Remove message after 3 seconds
+                setTimeout(() => {
+                    message.remove();
+                }, 3000);
+            } else {
+                // Show warning message
+                const message = document.createElement('div');
+                message.className = 'fixed top-4 right-4 bg-orange-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                message.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="mr-2">⚠️</span>
+                        <span>Mohon isi minimal satu pertanyaan refleksi!</span>
+                    </div>
+                `;
+                document.body.appendChild(message);
+                
+                // Remove message after 3 seconds
+                setTimeout(() => {
+                    message.remove();
+                }, 3000);
+            }
+        }
+
+        // Download rubric functionality
+        function downloadRubric() {
+            // Show download message
+            const message = document.createElement('div');
+            message.className = 'fixed top-4 right-4 bg-blue-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            message.innerHTML = `
+                <div class="flex items-center">
+                    <span class="mr-2">📄</span>
+                    <span>Rubrik penilaian sedang diunduh...</span>
+                </div>
+            `;
+            document.body.appendChild(message);
+            
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling to all internal links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'993ebf5063e33d92',t:'MTc2MTM2NDIwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><!-- Hash-aware section loader -->
+<script>
+  (function() {
+    function activateFromHash() {
+      var h = (location.hash || '').replace('#','');
+      var allowed = ['beranda','tujuan','materi','project','refleksi','penilaian','penutup'];
+      if (h && allowed.indexOf(h) !== -1) {
+        try { 
+          if (typeof showSection === 'function') { showSection(h); }
+          else { document.getElementById(h)?.scrollIntoView({behavior:'smooth'}); }
+        } catch(e) {}
+      }
+    }
+    window.addEventListener('hashchange', activateFromHash);
+    document.addEventListener('DOMContentLoaded', activateFromHash);
+  })();
+</script>
+<!-- Materi deep-link loader -->
+<script>
+  (function(){
+    function loadFromHash(){
+      var h = (location.hash || '').replace('#','');
+      if (!h) return;
+      var match = h.match(/^materi(?:-(\d+))?$/i);
+      if (match) {
+        if (typeof showSection === 'function') showSection('materi');
+        var n = parseInt(match[1] || '1', 10);
+        if (typeof showMateri === 'function' && !isNaN(n)) {
+          setTimeout(function(){ showMateri(n); }, 120);
+        }
+      }
+    }
+    window.addEventListener('hashchange', loadFromHash);
+    document.addEventListener('DOMContentLoaded', loadFromHash);
+  })();
+</script>
+</body>
+</html>
